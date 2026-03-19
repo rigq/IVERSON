@@ -1,0 +1,111 @@
+.cultura-hero {
+  background-color: #0A0A0A;
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cultura-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  color: #F7F7F7;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+.cultura-hero p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 3px;
+}
+/* ── CULTURA GRID ── */
+.cultura-grid {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  height: 80vh;
+}
+
+.cultura-card {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.cultura-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.cultura-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.4);
+}
+
+.cultura-info {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+}
+
+.cultura-info h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 4rem;
+  color: #F7F7F7;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.cultura-info span {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #F7F7F7;
+  border-bottom: 1px solid #00C8FF;
+  padding-bottom: 4px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cultura-card:hover .cultura-info span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .cultura-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .cultura-card {
+    height: 50vh;
+  }
+
+  .nosotros-hero {
+    padding: 48px 24px;
+  }
+
+  .nosotros-hero h1 {
+    font-size: 4rem;
+  }
+
+  .cultura-info h2 {
+    font-size: 3rem;
+  }
+
+  .cultura-info {
+    bottom: 32px;
+    left: 32px;
+  }
+}

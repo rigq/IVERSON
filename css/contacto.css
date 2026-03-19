@@ -1,0 +1,194 @@
+/* ── HERO CONTACTO ── */
+.contacto-hero {
+  background-color: #0A0A0A;
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contacto-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  color: #F7F7F7;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+.contacto-hero p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 3px;
+}
+
+/* ── FORMULARIO ── */
+.contacto-cont {
+  padding: 80px 64px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* FILA DE DOS COLUMNAS */
+.form-fila {
+  display: flex;
+  gap: 24px;
+}
+
+/* GRUPO — label + input */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* LABELS */
+.form-grupo label,
+.form-label-titulo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #0A0A0A;
+  text-transform: uppercase;
+}
+
+/* INPUTS Y SELECT */
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  background-color: #F7F7F7;
+  border: 1px solid #BDBDBD;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+/* FOCUS — borde cian al hacer clic */
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+  border-color: #00C8FF;
+}
+
+/* VALIDACIÓN — borde rojo si es inválido */
+.form-grupo input:invalid:not(:placeholder-shown),
+.form-grupo select:invalid:not(:placeholder-shown),
+.form-grupo textarea:invalid:not(:placeholder-shown) {
+  border-color: #C8102E;
+}
+
+/* TEXTAREA */
+.form-grupo textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* RADIO Y CHECKBOX */
+.form-radio-grupo,
+.form-check-grupo {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.form-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  cursor: pointer;
+}
+
+.form-opcion input {
+  accent-color: #00C8FF;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* BOTONES */
+.form-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-submit {
+  padding: 14px 48px;
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: 2px solid #0A0A0A;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: #00C8FF;
+  border-color: #00C8FF;
+  color: #0A0A0A;
+}
+
+.btn-reset {
+  padding: 14px 48px;
+  background-color: transparent;
+  color: #0A0A0A;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: 2px solid #0A0A0A;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-reset:hover {
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .contacto-hero {
+    padding: 48px 24px;
+  }
+
+  .contacto-hero h1 {
+    font-size: 4rem;
+  }
+
+  .contacto-cont {
+    padding: 48px 24px;
+  }
+
+  .form-fila {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .form-botones {
+    flex-direction: column;
+  }
+
+  .btn-submit,
+  .btn-reset {
+    width: 100%;
+    text-align: center;
+  }
+}

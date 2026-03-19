@@ -1,0 +1,219 @@
+/* ── HERO ── */
+.cliente-hero {
+  background-color: #0A0A0A;
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cliente-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  color: #F7F7F7;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+.cliente-hero p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 3px;
+}
+
+/* ── CONTENIDO PRINCIPAL ── */
+.cliente-cont {
+  display: flex;
+  gap: 80px;
+  padding: 80px 64px;
+  align-items: flex-start;
+}
+
+/* ── FORMULARIO ── */
+.cliente-form-cont {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid #EFEFEF;
+  padding-right: 80px;
+}
+
+.cliente-form-cont h2,
+.cliente-beneficios h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.5rem;
+  color: #0A0A0A;
+  letter-spacing: 4px;
+}
+
+.cliente-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #BDBDBD;
+  letter-spacing: 1px;
+}
+
+.cliente-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+
+/* ── BENEFICIOS ── */
+.cliente-beneficios {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.beneficios-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.beneficio-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.beneficio-icono {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.5rem;
+  color: #00C8FF;
+  letter-spacing: 2px;
+  min-width: 32px;
+}
+
+.beneficio-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0A0A0A;
+  margin-bottom: 6px;
+}
+
+.beneficio-item p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #BDBDBD;
+  line-height: 1.6;
+}
+
+/* ── FORMULARIO INPUTS ── */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-grupo label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #0A0A0A;
+  text-transform: uppercase;
+}
+
+.form-grupo input {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  background-color: #F7F7F7;
+  border: 1px solid #BDBDBD;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.form-grupo input:focus {
+  border-color: #00C8FF;
+}
+
+.form-grupo input:invalid:not(:placeholder-shown) {
+  border-color: #C8102E;
+}
+
+/* ── BOTONES ── */
+.form-botones {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-submit {
+  padding: 14px 48px;
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: 2px solid #0A0A0A;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-submit:hover {
+  background-color: #00C8FF;
+  border-color: #00C8FF;
+  color: #0A0A0A;
+}
+
+.btn-reset {
+  padding: 14px 48px;
+  background-color: transparent;
+  color: #0A0A0A;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: 2px solid #0A0A0A;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-reset:hover {
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .cliente-hero {
+    padding: 48px 24px;
+  }
+
+  .cliente-hero h1 {
+    font-size: 4rem;
+  }
+
+  .cliente-cont {
+    flex-direction: column;
+    padding: 48px 24px;
+    gap: 48px;
+  }
+
+  .cliente-form-cont {
+    border-right: none;
+    border-bottom: 1px solid #EFEFEF;
+    padding-right: 0;
+    padding-bottom: 48px;
+    width: 100%;
+  }
+
+  .cliente-beneficios {
+    width: 100%;
+  }
+}

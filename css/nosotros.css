@@ -1,0 +1,165 @@
+/* ── HERO ── */
+.nosotros-hero {
+  background-color: #0A0A0A;
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nosotros-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  color: #F7F7F7;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+.nosotros-hero p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 3px;
+}
+
+/* ── BLOQUES TEXTO + IMAGEN A LA DERECHA ── */
+.nosotros-bloque {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 80px 64px;
+}
+
+/* BLOQUE 2 — imagen a la izquierda */
+.nosotros-bloque-inverso {
+  background-color: #EFEFEF;
+}
+
+.nosotros-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nosotros-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #00C8FF;
+  text-transform: uppercase;
+}
+
+.nosotros-texto h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3.5rem;
+  color: #0A0A0A;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.nosotros-texto p {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #444444;
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+.nosotros-imagen {
+  flex: 1;
+  overflow: hidden;
+}
+
+.nosotros-imagen img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.nosotros-imagen img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ── CTA FINAL con boton ── */
+.nosotros-cta {
+  padding: 120px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+
+.nosotros-cta h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 5rem;
+  color: #0A0A0A;
+  letter-spacing: 6px;
+}
+
+.btn-ia-nosotros {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 2px solid #000000;
+  color: #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease;
+}
+
+.btn-ia-nosotros:hover {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+
+  .nosotros-hero {
+    padding: 48px 24px;
+  }
+
+  .nosotros-hero h1 {
+    font-size: 4rem;
+  }
+
+  .nosotros-bloque {
+    flex-direction: column;
+    padding: 48px 24px;
+    gap: 32px;
+  }
+
+  .nosotros-bloque-inverso {
+    flex-direction: column-reverse;
+  }
+
+  .nosotros-imagen img {
+    height: 350px;
+  }
+
+  .nosotros-stats {
+    flex-direction: column;
+    padding: 48px 24px;
+    gap: 32px;
+  }
+
+  .nosotros-cta {
+    padding: 80px 24px;
+  }
+
+  .nosotros-cta h2 {
+    font-size: 3rem;
+  }
+}

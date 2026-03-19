@@ -1,0 +1,112 @@
+/* ── HERO ── */
+.lookbook-hero {
+  background-color: #0A0A0A;
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lookbook-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 6rem;
+  color: #F7F7F7;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+.lookbook-hero p {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 3px;
+}
+
+/* ── GALERÍA ── */
+.lookbook-grid {  
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* creo 3 columnas iguales  */
+  grid-auto-rows: 700px; /* todas las filas miden 700px */
+  gap: 4px;
+  padding: 4px;
+}
+
+/* IMAGEN NORMAL */
+.lookbook-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.lookbook-item:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.6);
+}
+
+/* IMAGEN GRANDE — 2 columnas */
+.lookbook-grande {
+  grid-column: span 2; /* una imagen que ocupa 2 columnas  */
+}
+
+/* TEXTO DEL LOOK */
+.lookbook-info {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lookbook-info span {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #F7F7F7;
+  text-transform: uppercase;
+  border-bottom: 1px solid #00C8FF;
+  padding-bottom: 4px;
+}
+
+.lookbook-item:hover .lookbook-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .lookbook-hero {
+    padding: 48px 24px;
+  }
+
+  .lookbook-hero h1 {
+    font-size: 4rem;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 500px;
+  }
+
+  .lookbook-grande {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 400px;
+  }
+
+  .lookbook-grande {
+    grid-column: span 1;
+  }
+}

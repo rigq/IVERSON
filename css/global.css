@@ -1,0 +1,658 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    gap: 10px;
+    font-family: 'inter', sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #f7f7f7f9;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-cont{
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+#logo {
+    border: none;
+    background: transparent;
+}
+
+
+#logo img {
+  width: 90px;
+  height: 90px;
+  transition: transform 0.4s ease;
+}
+
+#logo img:hover {
+  transform: scale(1.2) rotate(-390deg);
+}
+
+.homebutton {
+    color: black;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 35px;
+    font-weight: 600;
+    transition: color 0.5s ease-in-out, text-shadow 0.5s ease-in-out;
+}
+
+.homebutton:hover {
+    text-shadow: 1px 1px 5px #83f7ff;
+    color:#002228;
+}
+
+
+.nav-derecha {
+    color:rgb(0, 0, 0);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+    font-family: 'space grotesk', sans-serif;
+    margin: 0; 
+    transition: color 0.2s ease-in-out, text-shadow 0.3s ease-in-out;
+}   
+
+.nav-derecha:hover {
+  color: #110000;
+  text-shadow: 1px 1px 2px #ff3838;
+}
+
+
+
+/* SLIDER */
+.carrusel-cont {
+  position: relative;
+  width: 100%;
+  height: 950px;
+  overflow: hidden;
+}
+
+/* FILA DE IMÁGENES */
+.carrusel {
+  display: flex;
+  width: 500%;
+  height: 100%;
+  animation: slide 12s infinite ease-in-out;
+}
+
+/* TAMAÑO De CADA IMAGEN */
+.carrusel img {
+  width: 20%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ANIMACIÓN SLIDER */
+@keyframes slide {
+  0%   { transform: translateX(0%); }
+  20%  { transform: translateX(0%); }
+  25%  { transform: translateX(-20%); }
+  45%  { transform: translateX(-20%); }
+  50%  { transform: translateX(-40%); }
+  70%  { transform: translateX(-40%); }
+  75%  { transform: translateX(-60%); }
+  85%  { transform: translateX(-60%); }
+  90%  { transform: translateX(-80%); }
+  95% { transform: translateX(-80%); }
+  100% { transform: translateX(0%); }
+
+}
+
+.carrusel-btn { /* BOTON DEL SLIDER QUE TE LLEVA AL LOOKBOOK*/
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 32px;
+  background-color: transparent;
+  border: 2px solid #F7F7F7;
+  color: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+
+.carrusel-btn:hover { /* COLOR DEL BUTTON DEL LOOKBOOK EN HOVER*/
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0A0A0A;
+}
+
+/* OCULTAR el checkbox en ordenador */
+.menu-toggle {
+  display: none;
+}
+
+/* OCULTAR hamburguesa en ordenador */
+.hamburguesa {
+  display: none;
+}
+
+/* ── MOVIL ── */
+@media (max-width: 850px) {
+
+  header {
+    flex-wrap: wrap;
+  }
+
+  /* MOSTRAR hamburguesa */
+  .hamburguesa {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 200;
+  }
+
+  /* LAS TRES LÍNEAS */
+  .hamburguesa span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background-color: #0A0A0A;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* MENÚ OCULTO*/
+  .nav-cont:last-of-type {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 16px 0;
+    border-top: 1px solid #EFEFEF;
+    gap: 16px;
+  }
+
+  /* MENÚ VISIBLE cuando el checkbox está marcado */
+  .menu-toggle:checked ~ nav {
+    display: flex;
+  }
+
+  /* ANIMACIÓN de hamburguesa a X cuando está abierto */
+  .menu-toggle:checked ~ .hamburguesa span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle:checked ~ .hamburguesa span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked ~ .hamburguesa span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ENLACES en columna */
+  .nav-derecha {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+
+}
+
+/* TITULO CATEGORIAS */
+.categorias-header {
+  text-align: center;
+  margin-top: 40px;
+  padding: 12px 0;
+}
+
+.categorias-header h1 {
+   font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  color: #0A0A0A;
+  letter-spacing: 6px;
+}
+
+/* ── CATEGORÍAS ── */
+.categorias {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 4px;
+}
+
+/* CADA CATEGORIA */
+.categoria-card {
+  position: relative;
+  flex: 1;
+  height: 600px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* IMAGEN DE LAS CATEGORIAS */
+.categoria-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* OSCURECER imagen en hover */
+.categoria-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.5);
+}
+
+/* TEXTO encima de la imagen */
+.categoria-info {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+}
+
+.categoria-info h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  color: #F7F7F7;
+  letter-spacing: 4px;
+}
+
+/* BOTÓN DE CADA CATEGORIA — oculto por defecto */
+.categoria-info span {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #F7F7F7;
+  border-bottom: 1px solid #00C8FF;
+  padding-bottom: 4px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* MOSTRAR botón de cada categoria en hover */
+.categoria-card:hover .categoria-info span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .categorias {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .categoria-card {
+    height: 400px;
+  }
+}
+
+/* ── CATEGORIA DROPS ── */
+.drops-header {
+  text-align: center;
+  margin-top: 80px;
+  padding: 12px 0;
+}
+
+.drops-header h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  color: #0A0A0A;
+  letter-spacing: 6px;
+}
+
+.drops {
+  display: flex;
+  gap: 24px;
+  padding: 32px;
+  margin-top: 8px;
+}
+
+/* TARJETA DE DROPS */
+.drop-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CONTENEDOR IMAGEN — para el tag "NUEVO" */
+.drop-img-cont {
+  position: relative;
+  overflow: hidden;
+}
+
+/* IMAGEN */
+.drop-img-cont img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.drop-card:hover .drop-img-cont img {
+  transform: scale(1.03);
+}
+
+/* TAG NUEVO */
+.drop-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: #C8102E;
+  color: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+}
+
+/* NOMBRE DEL PRODUCTO */
+.drop-info h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #0A0A0A;
+}
+
+.drop-info p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #0A0A0A;
+  margin-top: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .drops {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .drop-img-cont img {
+    height: 400px;
+  }
+}
+
+/* ── BANNER COLECCIÓN IA ── */
+.banner-ia {
+  background-color: #0A0A0A;
+  background-image: url('/img/ropa/AIVERSON/COCODRILE/banner4.png');
+  background-size: cover;
+  background-position: center;;
+
+  padding: 80px 64px;
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.banner-ia-contenido {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* TITULO COLECCION IA */
+.banner-ia-sub {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #c20000;
+  text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8);
+  text-transform: uppercase;
+}
+
+/* TÍTULO GRANDE */
+.banner-ia-contenido h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 7rem;
+  color: #ffffff;
+  letter-spacing: 6px;
+  line-height: 1;
+  text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* DESCRIPCIÓN */
+.banner-ia-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #ffffff;
+  line-height: 1.8;
+  max-width: 500px;
+  text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8); 
+}
+
+/* BOTÓN A COLECCION IA*/
+.banner-ia-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 2px solid #F7F7F7;
+  color: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease;
+}
+
+.banner-ia-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0A0A0A;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  .banner-ia {
+    padding: 80px 24px;
+    margin-top: 60px;
+  }
+
+  .banner-ia-contenido h2 {
+    font-size: 4rem;
+  }
+
+  .banner-ia-desc {
+    font-size: 14px;
+  }
+}
+
+/* ── FOOTER ── */
+footer {
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+  padding: 80px 64px 32px 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-top: 80px;
+}
+
+/* COLUMNAS DE LINKS */
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* LOGO FOOTER */
+.footer-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  color: #F7F7F7;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-logo:hover {
+  color: #00C8FF;
+}
+
+/* TAGLINE DE MAKE EM PROUD*/
+.footer-tagline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: #00C8FF;
+  letter-spacing: 2px;
+}
+
+/* DESCRIPCIÓN */
+.footer-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #BDBDBD;
+  line-height: 1.8;
+}
+
+/* TÍTULOS COLUMNAS */
+.footer-col h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #F7F7F7;
+  text-transform: uppercase;
+}
+
+/* LINKS */
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.footer-col ul li a {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #BDBDBD;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #F7F7F7;
+}
+
+/* LÍNEA INFERIOR */
+.footer-bottom {
+  width: 100%;
+  border-top: 1px solid #1A1A1A;
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #BDBDBD;
+  letter-spacing: 1px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1299px) {
+  footer {
+    padding: 48px 24px 24px 24px;
+    gap: 32px;
+  }
+
+  .footer-col {
+    min-width: 140px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* ── DROPDOWN ── */
+
+/* CONTENEDOR DE CADA ITEM CON DROPDOWN */
+.nav-item {
+  position: relative;
+}
+
+/* SUBMENÚS - ocultos */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #F7F7F7;
+  border-top: 2px solid #00C8FF;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  z-index: 200;
+  min-width: 100px;
+}
+
+/* MOSTRAR al hover en el contenedor */
+.nav-item:hover .dropdown {
+  display: block;
+}
+
+/* CADA LINK DEL DROPDOWN */
+.dropdown li a {
+  display: block;
+  padding: 12px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #0A0A0A;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown li a:hover {
+  background-color: #0A0A0A;
+  color: #F7F7F7;
+}
+
+/* ── RESPONSIVE — ocultar dropdown en mobile ── */
+@media (max-width: 850px) {
+  .dropdown {
+    display: none !important;
+  }
+}
+
+/* Link activo — página actual */
+.nav-derecha.activo {
+  color: #a50000;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 2px;
+}
